@@ -1,0 +1,3429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d261b" />
+  <title>Lester Simeon's 50th Birthday Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --pine-dark: #0d261b;
+      --pine: #16402d;
+      --pine-light: #1f593e;
+      --christmas-red: #b71c2b;
+      --christmas-red-bright: #d42638;
+      --christmas-red-dark: #7d101c;
+      --gold: #d9b243;
+      --gold-soft: #f5de93;
+      --gold-muted: #9c7921;
+      --cream: #fffaf1;
+      --cream-warm: #f8eedc;
+      --ink: #241f1b;
+      --ink-muted: #5c5247;
+      --shadow-deep: 0 30px 70px rgba(0, 0, 0, 0.58);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Lato", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 16%, rgba(212, 38, 56, 0.28), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(245, 222, 147, 0.16), transparent 38%),
+        radial-gradient(circle at 82% 84%, rgba(183, 28, 43, 0.34), transparent 45%),
+        radial-gradient(circle at 22% 86%, rgba(217, 178, 67, 0.14), transparent 40%),
+        linear-gradient(155deg, #0b2217 0%, #153827 48%, #2a0d12 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    button,
+    a,
+    label {
+      touch-action: manipulation;
+    }
+
+    /* Responsive break helpers */
+    .mobile-br {
+      display: none;
+    }
+
+    .desktop-br {
+      display: inline;
+    }
+
+    /* Soft festive bokeh lights */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(22px);
+      opacity: 0.26;
+      will-change: transform, opacity;
+      animation: bokehFloat 8s ease-in-out infinite alternate;
+    }
+
+    .bokeh.b1 { width: 170px; height: 170px; background: #d42638; top: 8%; left: 6%; }
+    .bokeh.b2 { width: 130px; height: 130px; background: #f5de93; top: 14%; right: 10%; animation-delay: 1.5s; }
+    .bokeh.b3 { width: 190px; height: 190px; background: #b71c2b; bottom: 10%; right: 8%; animation-delay: 2.5s; }
+    .bokeh.b4 { width: 140px; height: 140px; background: #d9b243; bottom: 18%; left: 10%; animation-delay: 3.5s; }
+
+    @keyframes bokehFloat {
+      from { transform: translateY(0) scale(1); opacity: 0.2; }
+      to { transform: translateY(-14px) scale(1.08); opacity: 0.34; }
+    }
+
+    #snowCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* ==================== STAGE 1: FESTIVE ENVELOPE ==================== */
+    .envelope-stage {
+      position: fixed;
+      inset: 0;
+      min-height: 100dvh;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+    }
+
+    .envelope-stage.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .stage-kicker {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--gold-soft);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: clamp(0.76rem, 2.8vw, 0.9rem);
+      margin-bottom: 20px;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    .envelope-scene {
+      perspective: 1500px;
+      width: min(92vw, 540px);
+      aspect-ratio: 1.46 / 1;
+      position: relative;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.35s ease, filter 0.45s ease;
+      filter: drop-shadow(0 0 28px rgba(217, 178, 67, 0.16));
+      flex-shrink: 0;
+    }
+
+    .envelope-scene:hover:not(.opening),
+    .envelope-scene:focus-visible:not(.opening) {
+      transform: translateY(-6px) scale(1.01);
+      filter: drop-shadow(0 0 36px rgba(245, 222, 147, 0.3));
+    }
+
+    .envelope-scene.opening {
+      filter: drop-shadow(0 0 46px rgba(245, 222, 147, 0.48));
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      box-shadow: var(--shadow-deep);
+      transform-style: preserve-3d;
+    }
+
+    .envelope-liner {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background-color: #6b1521;
+      background-image:
+        radial-gradient(rgba(245, 222, 147, 0.42) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(245, 222, 147, 0.22) 1px, transparent 1px),
+        linear-gradient(135deg, #821b28 0%, #4d0d16 100%);
+      background-size: 26px 26px, 26px 26px, 100% 100%;
+      background-position: 0 0, 13px 13px, 0 0;
+      border: 1.5px solid rgba(217, 178, 67, 0.45);
+      z-index: 1;
+    }
+
+    .envelope-card-preview {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 9%;
+      bottom: 8%;
+      background:
+        radial-gradient(circle at top center, rgba(212, 38, 56, 0.08), transparent 45%),
+        var(--cream);
+      border-radius: 5px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 14px;
+      text-align: center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .envelope-card-preview::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(183, 28, 43, 0.45);
+      pointer-events: none;
+    }
+
+    .preview-eyebrow {
+      font-size: clamp(0.58rem, 2.2vw, 0.68rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--christmas-red);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .preview-name {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(1.85rem, 6.2vw, 2.85rem);
+      color: var(--pine-dark);
+      line-height: 1.1;
+    }
+
+    .preview-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(0.78rem, 2.6vw, 1.05rem);
+      color: var(--christmas-red-dark);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .envelope-scene.card-rise .envelope-card-preview {
+      transform: translateY(-56%) scale(1.02);
+    }
+
+    .pocket-left,
+    .pocket-right,
+    .pocket-bottom-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .pocket-left {
+      background: linear-gradient(135deg, #1b402f 0%, #132f22 100%);
+      clip-path: polygon(0 0, 52% 48%, 0 100%);
+      border-radius: 8px 0 0 8px;
+      z-index: 3;
+    }
+
+    .pocket-right {
+      background: linear-gradient(225deg, #173829 0%, #10291e 100%);
+      clip-path: polygon(100% 0, 48% 48%, 100% 100%);
+      border-radius: 0 8px 8px 0;
+      z-index: 3;
+    }
+
+    .pocket-bottom-wrap {
+      z-index: 4;
+      filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .pocket-bottom {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #1f4835 0%, #163627 100%);
+      clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .envelope-border-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      border: 1.5px solid rgba(217, 178, 67, 0.55);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-holly {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(38px, 9vw, 58px);
+      height: clamp(38px, 9vw, 58px);
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4));
+    }
+
+    .envelope-holly.side-left {
+      left: 10px;
+    }
+
+    .envelope-holly.side-right {
+      right: 10px;
+      transform: translateY(-50%) scaleX(-1);
+    }
+
+    .envelope-recipient {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      transform: translateX(-50%);
+      z-index: 8;
+      background: rgba(255, 250, 241, 0.97);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.32);
+      padding: 7px 18px;
+      border-radius: 4px;
+      text-align: center;
+      max-width: 82%;
+      min-width: 52%;
+      pointer-events: none;
+    }
+
+    .recipient-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--christmas-red);
+      font-weight: 700;
+    }
+
+    .recipient-name {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: clamp(0.98rem, 3.6vw, 1.38rem);
+      color: var(--pine-dark);
+      line-height: 1.15;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .recipient-seats {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .flap-wrapper {
+      position: absolute;
+      inset: 0;
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 6;
+      filter: drop-shadow(0 7px 12px rgba(0, 0, 0, 0.38));
+      transform-style: preserve-3d;
+    }
+
+    .flap-triangle {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #1b4130 0%, #133023 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 48%);
+      border-radius: 8px 8px 0 0;
+      position: relative;
+    }
+
+    .flap-triangle::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: linear-gradient(180deg, transparent 84%, rgba(217, 178, 67, 0.6) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 48%);
+    }
+
+    .envelope-scene.opening .flap-wrapper {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-scene.flap-behind .flap-wrapper {
+      z-index: 1;
+      filter: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(50px, 11.5vw, 72px);
+      height: clamp(50px, 11.5vw, 72px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 28%, #d42638 0%, #921724 55%, #550b13 100%);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        0 0 0 2.5px rgba(245, 222, 147, 0.45),
+        inset 0 2px 6px rgba(255, 220, 175, 0.4),
+        inset 0 -4px 10px rgba(38, 4, 8, 0.65);
+      border: 2px solid var(--gold-soft);
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(245, 222, 147, 0.78);
+    }
+
+    .wax-seal-num {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+      color: var(--gold-soft);
+      line-height: 1;
+      transform: translateY(-1px);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .envelope-scene:hover:not(.opening) .wax-seal {
+      transform: translate(-50%, -50%) scale(1.09) rotate(-4deg);
+    }
+
+    .envelope-scene.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.35) rotate(12deg);
+    }
+
+    .envelope-controls {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .open-prompt {
+      color: var(--cream);
+      font-size: 0.94rem;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(183, 28, 43, 0.9), rgba(125, 16, 28, 0.95));
+      border: 1.5px solid var(--gold-soft);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      animation: gentlePulse 2.3s ease-in-out infinite;
+    }
+
+    .sound-toggle-btn {
+      background: rgba(255, 250, 241, 0.08);
+      color: var(--gold-soft);
+      border: 1px solid rgba(245, 222, 147, 0.35);
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+
+    .sound-toggle-btn:hover {
+      background: rgba(245, 222, 147, 0.16);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: translateY(0); box-shadow: 0 6px 20px rgba(183, 28, 43, 0.38); }
+      50% { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245, 222, 147, 0.4); }
+    }
+
+    /* ==================== STAGE 2: INVITATION ==================== */
+    .invitation-stage {
+      position: relative;
+      z-index: 5;
+      max-width: 860px;
+      margin: 0 auto;
+      padding:
+        max(22px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(56px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      display: none;
+    }
+
+    .invitation-stage.visible {
+      display: block;
+    }
+
+    .invitation-stage.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .top-utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      background: rgba(255, 250, 241, 0.1);
+      color: var(--gold-soft);
+      border: 1px solid rgba(245, 222, 147, 0.42);
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      font-family: "Lato", sans-serif;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(183, 28, 43, 0.45);
+      border-color: var(--gold-soft);
+    }
+
+    .host-mode-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--christmas-red-dark), #4b0910);
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .host-mode-banner.active {
+      display: flex;
+    }
+
+    .host-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Cardstock Container */
+    .invite-card {
+      background:
+        radial-gradient(circle at top center, rgba(183, 28, 43, 0.07), transparent 38%),
+        var(--cream);
+      border-radius: 14px;
+      box-shadow: var(--shadow-deep);
+      position: relative;
+      overflow: hidden;
+      padding: clamp(32px, 5vw, 56px) clamp(26px, 5vw, 52px);
+      border: 2px solid var(--gold);
+    }
+
+    .invite-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid rgba(183, 28, 43, 0.32);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .invite-card::after {
+      content: "";
+      position: absolute;
+      inset: 17px;
+      border: 1px solid rgba(217, 178, 67, 0.45);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .card-corner-holly {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .card-corner-holly.tl { top: 16px; left: 16px; }
+    .card-corner-holly.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+
+    .personal-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(183, 28, 43, 0.12), rgba(217, 178, 67, 0.2), rgba(183, 28, 43, 0.12));
+      border: 1px solid rgba(183, 28, 43, 0.4);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: center;
+      margin: 8px 0 22px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.08rem, 3.6vw, 1.24rem);
+      line-height: 1.38;
+      color: var(--pine-dark);
+      position: relative;
+      z-index: 2;
+    }
+
+    .personal-banner.active {
+      display: block;
+    }
+
+    .personal-banner strong {
+      color: var(--christmas-red);
+    }
+
+    .personal-seats-line {
+      display: inline;
+    }
+
+    .invite-header {
+      text-align: center;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(183, 28, 43, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    .holly-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .holly-line {
+      height: 1.5px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, var(--christmas-red), var(--gold), transparent);
+    }
+
+    .milestone-badge {
+      display: inline-block;
+      font-size: clamp(0.68rem, 2.5vw, 0.75rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, var(--christmas-red), var(--christmas-red-dark));
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(183, 28, 43, 0.22);
+      white-space: nowrap;
+    }
+
+    .celebrator-name {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.9rem, 11vw, 5rem);
+      color: var(--christmas-red-dark);
+      font-weight: 400;
+      line-height: 1.06;
+      margin: 4px 0 8px;
+      text-shadow: 0 1px 0 rgba(217, 178, 67, 0.45);
+    }
+
+    .celebration-subtitle {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.12rem, 4vw, 1.72rem);
+      color: var(--pine);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Desktop: exact 2 rows; Mobile: exact 4 rows */
+    .header-note {
+      max-width: 100%;
+      margin: 14px auto 0;
+      color: var(--ink-muted);
+      font-size: clamp(0.74rem, 1.48vw, 0.96rem);
+      line-height: 1.65;
+    }
+
+    .note-row {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* Event Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 28px 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(183, 28, 43, 0.28);
+      border-top: 3px solid var(--christmas-red);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(13, 38, 27, 0.05);
+    }
+
+    .detail-box.evergreen-accent {
+      border-top-color: var(--pine);
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--christmas-red);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--pine-dark);
+      line-height: 1.25;
+    }
+
+    .detail-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      min-height: 38px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(183, 28, 43, 0.1);
+      border: 1px solid rgba(183, 28, 43, 0.45);
+      color: var(--christmas-red-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .map-link-btn:hover {
+      background: var(--christmas-red);
+      color: #fff;
+    }
+
+    /* Calendar Action Bar */
+    .calendar-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pine);
+      background: #fffdf9;
+      color: var(--pine-dark);
+      font-family: "Lato", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(22, 64, 45, 0.1);
+      white-space: nowrap;
+    }
+
+    .cal-btn:hover {
+      background: var(--pine);
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .cal-btn.red-outline {
+      border-color: var(--christmas-red);
+      color: var(--christmas-red-dark);
+    }
+
+    .cal-btn.red-outline:hover {
+      background: var(--christmas-red);
+      color: #fff;
+    }
+
+    .cal-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin: 30px 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-heading h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.65rem, 5.5vw, 1.95rem);
+      color: var(--christmas-red-dark);
+      font-weight: 700;
+    }
+
+    .section-heading p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .program-list {
+      list-style: none;
+      max-width: 600px;
+      margin: 0 auto 32px;
+      position: relative;
+      padding-left: 22px;
+      z-index: 2;
+    }
+
+    .program-list::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 12px;
+      bottom: 12px;
+      width: 2.5px;
+      background: linear-gradient(180deg, var(--christmas-red), var(--gold), var(--pine));
+      opacity: 0.6;
+    }
+
+    .program-item {
+      position: relative;
+      padding: 13px 16px 13px 18px;
+      margin-bottom: 11px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(217, 178, 67, 0.38);
+      border-left: 3px solid var(--christmas-red);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 16px;
+    }
+
+    .program-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 18px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--christmas-red);
+      border: 2px solid var(--gold-soft);
+      box-shadow: 0 0 0 3px var(--cream);
+    }
+
+    .program-time {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 1.16rem;
+      color: var(--christmas-red);
+      min-width: 102px;
+    }
+
+    .program-activity {
+      font-size: 0.96rem;
+      color: var(--pine-dark);
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    .rsvp-panel {
+      background: linear-gradient(180deg, #fcf2e3 0%, #f6e7d0 100%);
+      border: 1.5px solid rgba(183, 28, 43, 0.35);
+      border-radius: 11px;
+      padding: clamp(20px, 4vw, 34px);
+      margin-top: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .returning-note {
+      display: none;
+      background: rgba(22, 64, 45, 0.1);
+      border-left: 3px solid var(--pine);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--pine-dark);
+      margin-bottom: 18px;
+    }
+
+    .returning-note.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--pine-dark);
+      line-height: 1.35;
+    }
+
+    .reserved-subline {
+      display: inline;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid rgba(156, 121, 33, 0.48);
+      border-radius: 8px;
+      background: #fffdf9;
+      font-family: "Lato", sans-serif;
+      font-size: 16px;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--christmas-red);
+      box-shadow: 0 0 0 3px rgba(183, 28, 43, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .attendance-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .attendance-option {
+      position: relative;
+    }
+
+    .attendance-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .attendance-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 64px;
+      padding: 12px 10px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(156, 121, 33, 0.45);
+      background: #fffdf9;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .attendance-label strong {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.18rem;
+      color: var(--pine-dark);
+      line-height: 1.15;
+    }
+
+    .attendance-label span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+      margin-top: 3px;
+    }
+
+    .attendance-option input:checked + .attendance-label {
+      border-color: var(--pine);
+      background: var(--pine);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(22, 64, 45, 0.28);
+    }
+
+    .attendance-option input:checked + .attendance-label strong,
+    .attendance-option input:checked + .attendance-label span {
+      color: var(--cream);
+    }
+
+    .attendance-option.decline input:checked + .attendance-label {
+      border-color: var(--christmas-red);
+      background: var(--christmas-red);
+      box-shadow: 0 6px 16px rgba(183, 28, 43, 0.28);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 12px;
+      min-height: 52px;
+      padding: 14px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--christmas-red-bright) 0%, var(--christmas-red-dark) 100%);
+      color: var(--cream);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(183, 28, 43, 0.34);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      display: none;
+      text-align: center;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(22, 64, 45, 0.12);
+      border: 1px solid var(--pine);
+      color: var(--pine-dark);
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(183, 28, 43, 0.12);
+      border: 1px solid var(--christmas-red);
+      color: var(--christmas-red-dark);
+    }
+
+    .rsvp-directory {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(183, 28, 43, 0.26);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 2 columns publicly; expands to 3 columns in Host Mode to show Declined count */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stats-bar.host-stats {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(217, 178, 67, 0.42);
+      border-bottom: 3px solid var(--christmas-red);
+      border-radius: 9px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-pill.host-only-stat {
+      display: none;
+    }
+
+    .stats-bar.host-stats .stat-pill.host-only-stat {
+      display: block;
+    }
+
+    .stat-number {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.65rem, 6vw, 2rem);
+      font-weight: 700;
+      color: var(--christmas-red-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: clamp(0.62rem, 2.2vw, 0.72rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pine-dark);
+      margin-top: 5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .entries-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .entry-card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(217, 178, 67, 0.38);
+      border-radius: 9px;
+      padding: 15px 16px;
+    }
+
+    /* Clean note-only card shown publicly when a declined guest leaves a greeting */
+    .entry-card.note-only {
+      background: rgba(255, 252, 245, 0.9);
+      border-left: 3px solid var(--gold);
+      padding: 16px 18px;
+    }
+
+    .entry-card.note-only .entry-message {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.14rem;
+      color: var(--pine-dark);
+      line-height: 1.5;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .entry-top-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .entry-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--pine-dark);
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.yes {
+      background: rgba(22, 64, 45, 0.14);
+      color: var(--pine);
+    }
+
+    .badge.no {
+      background: rgba(183, 28, 43, 0.12);
+      color: var(--christmas-red);
+    }
+
+    .host-entry-btn {
+      min-height: 32px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fff;
+    }
+
+    .host-entry-btn.edit {
+      border: 1px solid var(--pine);
+      color: var(--pine);
+    }
+
+    .host-entry-btn.edit:hover {
+      background: var(--pine);
+      color: #fff;
+    }
+
+    .host-entry-btn.delete {
+      border: 1px solid var(--christmas-red);
+      color: var(--christmas-red);
+    }
+
+    .host-entry-btn.delete:hover:not(:disabled) {
+      background: var(--christmas-red);
+      color: #fff;
+    }
+
+    .host-entry-btn:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .entry-song {
+      font-size: 0.88rem;
+      color: var(--christmas-red);
+      margin-bottom: 5px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .entry-message {
+      font-size: 0.94rem;
+      color: var(--ink);
+      line-height: 1.55;
+      font-style: italic;
+      word-break: break-word;
+    }
+
+    .entry-time {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      border: 1px dashed rgba(183, 28, 43, 0.35);
+    }
+
+    .card-footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .host-login-link {
+      margin-top: 12px;
+      min-height: 36px;
+      padding: 6px 12px;
+      background: none;
+      border: none;
+      color: rgba(92, 82, 71, 0.6);
+      font-size: 0.78rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    .host-login-link:hover {
+      color: var(--christmas-red);
+      text-decoration: underline;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 18, 13, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-top: 6px solid var(--christmas-red);
+      border-radius: 12px;
+      width: min(96vw, 720px);
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-deep);
+      position: relative;
+    }
+
+    .modal-card.compact {
+      width: min(94vw, 440px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(183, 28, 43, 0.22);
+    }
+
+    .modal-header h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.55rem;
+      color: var(--christmas-red-dark);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      min-width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-hint {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .gen-btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .small-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--pine);
+      background: var(--pine);
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-btn.secondary {
+      background: transparent;
+      color: var(--pine);
+    }
+
+    .small-btn.cranberry {
+      background: var(--christmas-red);
+      border-color: var(--christmas-red);
+      color: var(--cream);
+    }
+
+    .generated-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .generated-item {
+      background: #fffdf9;
+      border: 1px solid rgba(217, 178, 67, 0.45);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .generated-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .generated-url {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+      background: var(--cream-warm);
+      padding: 8px;
+      border-radius: 5px;
+    }
+
+    .action-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid rgba(22, 64, 45, 0.35);
+      background: #fff;
+      color: var(--pine-dark);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .chip-btn:hover {
+      background: var(--christmas-red);
+      border-color: var(--christmas-red);
+      color: #fff;
+    }
+
+    /* ==================== MOBILE VIEWING OPTIMIZATIONS ==================== */
+    @media (max-width: 640px) {
+      .mobile-br {
+        display: inline;
+      }
+
+      .stage-kicker {
+        font-size: clamp(0.68rem, 2.9vw, 0.88rem);
+        letter-spacing: 0.12em;
+        padding: 0 4px;
+      }
+
+      .invitation-stage {
+        padding:
+          max(14px, env(safe-area-inset-top))
+          max(10px, env(safe-area-inset-right))
+          max(44px, env(safe-area-inset-bottom))
+          max(10px, env(safe-area-inset-left));
+      }
+
+      .invite-card {
+        border-radius: 12px;
+        padding: 30px 22px 30px;
+      }
+
+      .invite-card::before {
+        inset: 7px;
+        border-radius: 8px;
+      }
+
+      .invite-card::after {
+        inset: 11px;
+        border-radius: 5px;
+      }
+
+      .card-corner-holly {
+        width: 40px;
+        height: 40px;
+      }
+
+      .card-corner-holly.tl { top: 12px; left: 12px; }
+      .card-corner-holly.tr { top: 12px; right: 12px; }
+
+      .holly-line {
+        width: 44px;
+      }
+
+      .personal-banner {
+        font-size: clamp(0.84rem, 3.55vw, 1.08rem);
+        padding: 11px 10px;
+        line-height: 1.42;
+      }
+
+      .personal-greeting-line {
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      .personal-seats-line {
+        display: block;
+        margin-top: 2px;
+      }
+
+      .milestone-badge {
+        font-size: clamp(0.55rem, 2.3vw, 0.72rem);
+        letter-spacing: 0.11em;
+        padding: 6px 11px;
+      }
+
+      .celebration-subtitle {
+        font-size: clamp(0.84rem, 3.6vw, 1.25rem);
+        letter-spacing: 0.1em;
+      }
+
+      .header-note {
+        font-size: clamp(0.64rem, 3.05vw, 0.88rem);
+        line-height: 1.58;
+      }
+
+      .note-row {
+        display: inline;
+        white-space: normal;
+      }
+
+      .note-chunk {
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      .details-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .venue-name {
+        white-space: nowrap;
+        font-size: clamp(0.92rem, 4.1vw, 1.3rem);
+      }
+
+      .calendar-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .cal-btn {
+        width: 100%;
+        font-size: clamp(0.7rem, 3.15vw, 0.88rem);
+        padding: 10px 12px;
+        gap: 6px;
+      }
+
+      .program-item {
+        flex-direction: column;
+        gap: 3px;
+        padding: 12px 14px;
+      }
+
+      .program-time {
+        min-width: 0;
+        font-size: 1.08rem;
+      }
+
+      .rsvp-panel {
+        padding: 20px 16px;
+      }
+
+      .rsvp-subtitle {
+        white-space: nowrap;
+        font-size: clamp(0.68rem, 3.05vw, 0.88rem);
+      }
+
+      .reserved-subline {
+        display: block;
+        margin-top: 2px;
+      }
+
+      .host-mode-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .host-banner-actions {
+        width: 100%;
+      }
+
+      .host-banner-actions .ghost-btn {
+        flex: 1;
+        text-align: center;
+      }
+
+      .gen-btn-row .small-btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .envelope-scene {
+        width: min(94vw, 420px);
+        aspect-ratio: 1.2 / 1;
+      }
+
+      .pocket-left {
+        clip-path: polygon(0 0, 52% 44%, 0 100%);
+      }
+
+      .pocket-right {
+        clip-path: polygon(100% 0, 48% 44%, 100% 100%);
+      }
+
+      .pocket-bottom {
+        clip-path: polygon(0 100%, 50% 41%, 100% 100%);
+      }
+
+      .flap-triangle,
+      .flap-triangle::after {
+        clip-path: polygon(0 0, 100% 0, 50% 44%);
+      }
+
+      .wax-seal {
+        top: 41%;
+        width: 48px;
+        height: 48px;
+      }
+
+      .wax-seal-num {
+        font-size: 1.38rem;
+      }
+
+      .envelope-holly {
+        top: 45%;
+        width: 34px;
+        height: 34px;
+      }
+
+      .envelope-holly.side-left {
+        left: 7px;
+      }
+
+      .envelope-holly.side-right {
+        right: 7px;
+      }
+
+      .envelope-recipient {
+        bottom: 5.5%;
+        padding: 6px 12px;
+        max-width: 86%;
+      }
+
+      .recipient-label {
+        font-size: 0.54rem;
+        letter-spacing: 0.14em;
+      }
+
+      .recipient-name {
+        font-size: 1rem;
+      }
+
+      .recipient-seats {
+        font-size: 0.66rem;
+      }
+
+      .open-prompt {
+        width: min(92vw, 340px);
+        font-size: 0.88rem;
+        padding: 12px 18px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .attendance-toggle {
+        grid-template-columns: 1fr;
+      }
+
+      .invite-card {
+        padding: 26px 18px 26px;
+      }
+
+      .top-utility-bar {
+        justify-content: center;
+      }
+    }
+
+    @media (max-height: 540px) and (orientation: landscape) {
+      .envelope-stage {
+        justify-content: flex-start;
+      }
+
+      .stage-kicker {
+        margin-bottom: 10px;
+      }
+
+      .envelope-scene {
+        width: min(62vw, 380px);
+        aspect-ratio: 1.5 / 1;
+      }
+
+      .envelope-controls {
+        margin-top: 14px;
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bokeh,
+      .open-prompt {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bokeh-layer" aria-hidden="true">
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+  </div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Holiday Song Clip (christmas.mp3 in your GitHub repo root) -->
+  <audio id="holidayAudio" src="./christmas.mp3" preload="auto" playsinline></audio>
+
+  <!-- ==================== STAGE 1: FESTIVE ENVELOPE ==================== -->
+  <section id="envelopeStage" class="envelope-stage" aria-label="Festive Invitation Envelope">
+    <p class="stage-kicker">&#10022; A 50th Birthday Celebration &#10022;</p>
+
+    <div
+      id="envelopeScene"
+      class="envelope-scene"
+      role="button"
+      tabindex="0"
+      aria-label="Open Lester Simeon's 50th Birthday Invitation"
+    >
+      <div class="envelope-body">
+        <div class="envelope-liner"></div>
+
+        <div class="envelope-card-preview">
+          <span class="preview-eyebrow">You Are Invited To Celebrate</span>
+          <div class="preview-name">Lester Simeon</div>
+          <div class="preview-sub">50th Birthday &bull; Dec 17, 2026</div>
+        </div>
+
+        <div class="pocket-left"></div>
+        <div class="pocket-right"></div>
+        <div class="pocket-bottom-wrap">
+          <div class="pocket-bottom"></div>
+        </div>
+        <div class="envelope-border-frame"></div>
+
+        <svg class="envelope-holly side-left" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M12 40 C22 18, 42 16, 52 28 C38 36, 26 42, 12 40 Z" fill="#236b46" stroke="#f5de93" stroke-width="1.3"/>
+          <path d="M12 40 C22 62, 42 64, 52 52 C38 44, 26 38, 12 40 Z" fill="#184f33" stroke="#f5de93" stroke-width="1.3"/>
+          <circle cx="22" cy="40" r="5" fill="#e02436" stroke="#f5de93" stroke-width="0.9"/>
+          <circle cx="30" cy="35" r="4.3" fill="#c71828" stroke="#f5de93" stroke-width="0.9"/>
+          <circle cx="30" cy="45" r="4.3" fill="#b71c2b" stroke="#f5de93" stroke-width="0.9"/>
+        </svg>
+        <svg class="envelope-holly side-right" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M12 40 C22 18, 42 16, 52 28 C38 36, 26 42, 12 40 Z" fill="#236b46" stroke="#f5de93" stroke-width="1.3"/>
+          <path d="M12 40 C22 62, 42 64, 52 52 C38 44, 26 38, 12 40 Z" fill="#184f33" stroke="#f5de93" stroke-width="1.3"/>
+          <circle cx="22" cy="40" r="5" fill="#e02436" stroke="#f5de93" stroke-width="0.9"/>
+          <circle cx="30" cy="35" r="4.3" fill="#c71828" stroke="#f5de93" stroke-width="0.9"/>
+          <circle cx="30" cy="45" r="4.3" fill="#b71c2b" stroke="#f5de93" stroke-width="0.9"/>
+        </svg>
+
+        <div class="envelope-recipient">
+          <div class="recipient-label" id="envelopeLabel">Specially Delivered For</div>
+          <div class="recipient-name" id="envelopeGuestName">Our Honored Guest</div>
+          <div class="recipient-seats" id="envelopeSeats"></div>
+        </div>
+
+        <div class="flap-wrapper">
+          <div class="flap-triangle"></div>
+        </div>
+
+        <div class="wax-seal" aria-hidden="true">
+          <span class="wax-seal-num">50</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="envelope-controls">
+      <button id="openEnvelopeBtn" class="open-prompt" type="button">
+        <span>&#10024; Tap the seal to open your invitation</span>
+      </button>
+      <button id="soundToggleBtn" class="sound-toggle-btn" type="button">
+        &#128266; Holiday Music: On
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== STAGE 2: INVITATION & RSVP ==================== -->
+  <main id="invitationStage" class="invitation-stage">
+    <div class="top-utility-bar">
+      <button id="replayEnvelopeBtn" class="ghost-btn" type="button">
+        &#9993; Replay Envelope
+      </button>
+      <button id="musicTopBtn" class="ghost-btn" type="button" style="display: none;">
+        &#128266; Pause Music
+      </button>
+    </div>
+
+    <!-- Shown ONLY after Host Password (Xaris50) is verified -->
+    <div id="hostModeBanner" class="host-mode-banner">
+      <span><strong>Host Mode Unlocked:</strong> Showing full guestbook (including declined guests), edit/delete tools, and link generator.</span>
+      <div class="host-banner-actions">
+        <button id="openLinkGenBtn" class="ghost-btn" type="button">
+          &#128279; Personalized Links
+        </button>
+        <button id="lockHostBtn" class="ghost-btn" type="button">
+          &#128274; Lock Host Mode
+        </button>
+      </div>
+    </div>
+
+    <article class="invite-card">
+      <svg class="card-corner-holly tl" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+        <path d="M10 16 C28 4, 48 12, 54 28 C38 34, 20 30, 10 16 Z" fill="#185234"/>
+        <path d="M16 18 C4 36, 12 58, 30 62 C34 46, 28 28, 16 18 Z" fill="#113c26"/>
+        <circle cx="24" cy="24" r="5.5" fill="#c91f30"/>
+        <circle cx="33" cy="20" r="4.8" fill="#a81625"/>
+        <circle cx="28" cy="31" r="4.8" fill="#d42638"/>
+        <circle cx="22.5" cy="22.5" r="1.4" fill="#fff" opacity="0.65"/>
+      </svg>
+      <svg class="card-corner-holly tr" viewBox="0 0 90 90" fill="none" aria-hidden="true">
+        <path d="M10 16 C28 4, 48 12, 54 28 C38 34, 20 30, 10 16 Z" fill="#185234"/>
+        <path d="M16 18 C4 36, 12 58, 30 62 C34 46, 28 28, 16 18 Z" fill="#113c26"/>
+        <circle cx="24" cy="24" r="5.5" fill="#c91f30"/>
+        <circle cx="33" cy="20" r="4.8" fill="#a81625"/>
+        <circle cx="28" cy="31" r="4.8" fill="#d42638"/>
+        <circle cx="22.5" cy="22.5" r="1.4" fill="#fff" opacity="0.65"/>
+      </svg>
+
+      <div id="personalBanner" class="personal-banner"></div>
+
+      <header class="invite-header">
+        <div class="holly-divider" aria-hidden="true">
+          <span class="holly-line"></span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2L14.2 8.2L20.8 8.2L15.4 12.1L17.4 18.5L12 14.6L6.6 18.5L8.6 12.1L3.2 8.2L9.8 8.2L12 2Z"
+              fill="#b71c2b"
+              stroke="#d9b243"
+              stroke-width="1.2"
+            />
+          </svg>
+          <span class="holly-line"></span>
+        </div>
+
+        <span class="milestone-badge">Celebrating Fifty Wonderful Years</span>
+        <h1 class="celebrator-name">Lester Simeon</h1>
+        <p class="celebration-subtitle">50th Birthday Celebration</p>
+        <p class="header-note">
+          <span class="note-row"><span class="note-chunk">Gather by the fireside in festive holiday</span><br class="mobile-br" /> <span class="note-chunk">spirit for warm drinks, cherished hymns,</span></span><br class="desktop-br" />
+          <span class="note-row"><span class="note-chunk">a celebratory dinner, and an evening of</span><br class="mobile-br" /> <span class="note-chunk">Christmas carols honoring Lester's 50th year.</span></span>
+        </p>
+      </header>
+
+      <!-- Event Details -->
+      <section class="details-grid" aria-label="Event Details">
+        <div class="detail-box">
+          <div class="detail-label">Date &amp; Time</div>
+          <div class="detail-value">Thursday, December 17, 2026</div>
+          <div class="detail-sub">6:30 PM &ndash; 10:00 PM</div>
+        </div>
+
+        <div class="detail-box evergreen-accent">
+          <div class="detail-label">Venue</div>
+          <div class="detail-value venue-name">The Lodge at Little Seneca Creek</div>
+          <div class="detail-sub">14500-A Clopper Road<br />Boyds, MD 20841</div>
+          <a
+            class="map-link-btn"
+            href="https://www.google.com/maps/search/?api=1&query=The+Lodge+at+Little+Seneca+Creek,+14500-A+Clopper+Road,+Boyds,+MD+20841"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            &#128205; Open in Google Maps &#8599;
+          </a>
+        </div>
+
+        <div class="detail-box evergreen-accent">
+          <div class="detail-label">Attire</div>
+          <div class="detail-value">Dressy Casual Christmas</div>
+          <div class="detail-sub">Christmas reds, evergreens &amp; winter golds welcome</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Menu</div>
+          <div class="detail-value">Filipino Cuisine</div>
+          <div class="detail-sub">A festive celebratory feast</div>
+        </div>
+      </section>
+
+      <!-- Add to Calendar Buttons -->
+      <div class="calendar-bar" aria-label="Add Event to Calendar">
+        <a
+          id="googleCalendarBtn"
+          class="cal-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          Add to Google Calendar
+        </a>
+
+        <button id="appleCalendarBtn" class="cal-btn red-outline" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Add to Apple / Outlook Calendar (.ics)
+        </button>
+      </div>
+
+      <!-- Evening Program -->
+      <section aria-label="Evening Program">
+        <div class="section-heading">
+          <h2>Evening Program</h2>
+          <p>An unhurried night of warmth, song, and gratitude</p>
+        </div>
+
+        <ol class="program-list">
+          <li class="program-item">
+            <span class="program-time">6:30 PM</span>
+            <span class="program-activity">Coffee &amp; Hot Chocolate by the Fire</span>
+          </li>
+          <li class="program-item">
+            <span class="program-time">7:00 PM</span>
+            <span class="program-activity">Favorite Hymn Sing</span>
+          </li>
+          <li class="program-item">
+            <span class="program-time">7:30 PM</span>
+            <span class="program-activity">Dinner &amp; Celebration</span>
+          </li>
+          <li class="program-item">
+            <span class="program-time">9:00 &ndash; 10:00 PM</span>
+            <span class="program-activity">Christmas Carol Sing</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- RSVP Form -->
+      <section id="rsvpSection" class="rsvp-panel" aria-label="RSVP Form">
+        <div class="section-heading" style="margin-top: 0;">
+          <h2>Kindly Respond</h2>
+          <p class="rsvp-subtitle">Let us know if you can celebrate with Lester</p>
+        </div>
+
+        <div id="returningNote" class="returning-note"></div>
+
+        <form id="rsvpForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="guestNameInput">Your Name / Family Name</label>
+              <input
+                type="text"
+                id="guestNameInput"
+                name="name"
+                placeholder="e.g., The Garcia Family or Maria Santos"
+                autocomplete="name"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form-group full">
+              <label>Will You Be Joining Us?</label>
+              <div class="attendance-toggle">
+                <div class="attendance-option">
+                  <input
+                    type="radio"
+                    id="attendYes"
+                    name="attending"
+                    value="yes"
+                    checked
+                  />
+                  <label class="attendance-label" for="attendYes">
+                    <strong>Joyfully Accepts</strong>
+                    <span>We'll be there!</span>
+                  </label>
+                </div>
+
+                <div class="attendance-option decline">
+                  <input
+                    type="radio"
+                    id="attendNo"
+                    name="attending"
+                    value="no"
+                  />
+                  <label class="attendance-label" for="attendNo">
+                    <strong>Regretfully Declines</strong>
+                    <span>Celebrating in spirit</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" id="guestsCountGroup">
+              <label id="guestsCountLabel" for="guestsInput">Number of Guests Attending</label>
+              <input
+                type="number"
+                id="guestsInput"
+                name="guests"
+                inputmode="numeric"
+                min="1"
+                max="20"
+                value="1"
+              />
+              <select
+                id="guestsSelect"
+                name="guestsSelect"
+                style="display: none;"
+                aria-label="Number of Guests Attending"
+              ></select>
+            </div>
+
+            <div class="form-group" id="songRequestGroup">
+              <label for="songRequestInput">Favorite Hymn or Christmas Carol (Optional)</label>
+              <input
+                type="text"
+                id="songRequestInput"
+                name="songRequest"
+                placeholder="e.g., Great Is Thy Faithfulness / O Holy Night"
+                maxlength="140"
+              />
+            </div>
+
+            <div class="form-group full">
+              <label for="messageInput">Birthday Wish or Note for Lester (Optional)</label>
+              <textarea
+                id="messageInput"
+                name="message"
+                placeholder="Share a favorite memory, dietary note, or birthday blessing for Lester..."
+                maxlength="600"
+              ></textarea>
+            </div>
+          </div>
+
+          <button id="submitBtn" class="submit-btn" type="submit">
+            Send RSVP
+          </button>
+
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Saved RSVPs & Guestbook -->
+      <section class="rsvp-directory" aria-label="Guestbook and Saved RSVPs">
+        <div class="section-heading" style="margin-top: 0;">
+          <h2>Guestbook &amp; RSVPs</h2>
+          <p id="guestbookSubheading">Friends and family celebrating Lester's 50th</p>
+        </div>
+
+        <div id="statsBar" class="stats-bar">
+          <div class="stat-pill">
+            <div class="stat-number" id="statAttendingGuests">0</div>
+            <div class="stat-label">Guests Attending</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-number" id="statAttendingParties">0</div>
+            <div class="stat-label">Parties Attending</div>
+          </div>
+          <div class="stat-pill host-only-stat">
+            <div class="stat-number" id="statDeclinedParties">0</div>
+            <div class="stat-label">Declined</div>
+          </div>
+        </div>
+
+        <div id="entriesContainer" class="entries-list">
+          <div class="empty-state">Loading saved RSVPs...</div>
+        </div>
+      </section>
+
+      <footer class="card-footer">
+        <p>Thursday, December 17, 2026 &bull; The Lodge at Little Seneca Creek &bull; Boyds, MD</p>
+        <button id="hostLoginFooterBtn" class="host-login-link" type="button">
+          &#128274; Host Login
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- ==================== HOST PASSWORD LOGIN MODAL ==================== -->
+  <div id="hostLoginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hostLoginTitle">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h3 id="hostLoginTitle">Host Access</h3>
+        <button id="closeHostLoginModal" class="close-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-hint">
+        Enter the host password to view all responses (including declined guests), edit or delete entries, and generate personalized invitee links.
+      </p>
+      <form id="hostLoginForm">
+        <div class="form-group">
+          <label for="hostPasswordInput">Host Password</label>
+          <input
+            type="password"
+            id="hostPasswordInput"
+            placeholder="Enter password..."
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <div id="hostLoginStatus" class="form-status" role="status"></div>
+        <div class="gen-btn-row">
+          <button id="hostLoginSubmitBtn" class="small-btn cranberry" type="submit">
+            Unlock Host Tools
+          </button>
+          <button id="cancelHostLoginBtn" class="small-btn secondary" type="button">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== HOST EDIT RSVP MODAL ==================== -->
+  <div id="editRsvpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editRsvpTitle">
+    <div class="modal-card compact">
+      <div class="modal-header">
+        <h3 id="editRsvpTitle">Customize RSVP</h3>
+        <button id="closeEditRsvpModal" class="close-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="editRsvpForm">
+        <input type="hidden" id="editRsvpId" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="editNameInput">Guest / Family Name</label>
+            <input type="text" id="editNameInput" required maxlength="100" />
+          </div>
+
+          <div class="form-group">
+            <label for="editAttendingSelect">Status</label>
+            <select id="editAttendingSelect">
+              <option value="yes">Attending</option>
+              <option value="no">Declined</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="editGuestsGroup">
+            <label for="editGuestsInput">Guests</label>
+            <input type="number" id="editGuestsInput" inputmode="numeric" min="1" max="20" value="1" />
+          </div>
+
+          <div class="form-group full" id="editSongGroup">
+            <label for="editSongInput">Favorite Hymn / Carol</label>
+            <input type="text" id="editSongInput" maxlength="140" />
+          </div>
+
+          <div class="form-group full">
+            <label for="editMessageInput">Birthday Note / Message</label>
+            <textarea id="editMessageInput" rows="3" maxlength="600"></textarea>
+          </div>
+        </div>
+
+        <div id="editRsvpStatus" class="form-status" role="status"></div>
+
+        <div class="gen-btn-row">
+          <button id="saveEditRsvpBtn" class="small-btn cranberry" type="submit">
+            Save Changes
+          </button>
+          <button id="cancelEditRsvpBtn" class="small-btn secondary" type="button">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== HOST LINK GENERATOR MODAL ==================== -->
+  <div id="hostModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hostModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="hostModalTitle">Personalized Invitee Link Generator</h3>
+        <button id="closeHostModal" class="close-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <p class="modal-hint">
+        Create custom links that print each invitee's name right on the festive envelope and cap their
+        RSVP guest dropdown to their reserved seats. Enter one invitee per line, optionally followed by a comma and seat count.
+      </p>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label for="baseUrlInput">Your Deployed Invitation URL</label>
+        <input type="text" id="baseUrlInput" />
+      </div>
+
+      <div class="form-group">
+        <label for="inviteeListInput">Invitees (one per line: Name or Name, Seats)</label>
+        <textarea
+          id="inviteeListInput"
+          rows="5"
+          placeholder="The Martinez Family, 4&#10;Pastor David &amp; Grace, 2&#10;Aunt Elena, 1&#10;Mark &amp; Sarah Chen, 2"
+        ></textarea>
+      </div>
+
+      <div class="gen-btn-row">
+        <button id="generateLinksBtn" class="small-btn cranberry" type="button">
+          Generate Personalized Links
+        </button>
+        <button id="copyAllLinksBtn" class="small-btn secondary" type="button" style="display: none;">
+          Copy All Links
+        </button>
+      </div>
+
+      <div id="generatedLinksContainer" class="generated-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_ENDPOINT = "/.netlify/functions/save-data";
+    const HOST_STORAGE_KEY = "lester50_verified_host_key";
+
+    // ==================== EVENT CALENDAR CONFIG ====================
+    // Thursday, Dec 17, 2026, 6:30 PM – 10:00 PM EST (UTC-5)
+    const EVENT_DETAILS = {
+      title: "Lester Simeon's 50th Birthday Celebration",
+      location: "The Lodge at Little Seneca Creek, 14500-A Clopper Road, Boyds, MD 20841",
+      startUtc: "20261217T233000Z",
+      endUtc: "20261218T030000Z",
+      description: [
+        "Join us in celebrating Lester Simeon's 50th Birthday!",
+        "Venue: The Lodge at Little Seneca Creek (14500-A Clopper Road, Boyds, MD 20841)",
+        "Attire: Dressy Casual Christmas",
+        "Menu: Filipino Cuisine",
+        "",
+        "Evening Program:",
+        "6:30 PM - Coffee & Hot Chocolate by the Fire",
+        "7:00 PM - Favorite Hymn Sing",
+        "7:30 PM - Dinner & Celebration",
+        "9:00 - 10:00 PM - Christmas Carol Sing",
+      ].join("\n"),
+    };
+
+    function setupCalendarButtons() {
+      const gcalUrl = new URL("https://calendar.google.com/calendar/render");
+      gcalUrl.searchParams.set("action", "TEMPLATE");
+      gcalUrl.searchParams.set("text", EVENT_DETAILS.title);
+      gcalUrl.searchParams.set("dates", `${EVENT_DETAILS.startUtc}/${EVENT_DETAILS.endUtc}`);
+      gcalUrl.searchParams.set("location", EVENT_DETAILS.location);
+      gcalUrl.searchParams.set("details", EVENT_DETAILS.description);
+      gcalUrl.searchParams.set("ctz", "America/New_York");
+
+      document.getElementById("googleCalendarBtn").href = gcalUrl.toString();
+
+      document.getElementById("appleCalendarBtn").addEventListener("click", () => {
+        const escapeIcs = (text) =>
+          String(text)
+            .replace(/\\/g, "\\\\")
+            .replace(/;/g, "\\;")
+            .replace(/,/g, "\\,")
+            .replace(/\n/g, "\\n");
+
+        const nowStamp = new Date()
+          .toISOString()
+          .replace(/[-:]/g, "")
+          .replace(/\.\d{3}Z$/, "Z");
+
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Lester Simeon 50th Birthday//RSVP Invite//EN",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:lester-simeon-50th-20261217@little-seneca-lodge",
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART:${EVENT_DETAILS.startUtc}`,
+          `DTEND:${EVENT_DETAILS.endUtc}`,
+          `SUMMARY:${escapeIcs(EVENT_DETAILS.title)}`,
+          `LOCATION:${escapeIcs(EVENT_DETAILS.location)}`,
+          `DESCRIPTION:${escapeIcs(EVENT_DETAILS.description)}`,
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const downloadUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = downloadUrl;
+        link.download = "lester-simeon-50th-birthday.ics";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      });
+    }
+
+    // ==================== HOLIDAY SONG CLIP PLAYER ====================
+    const CLIP_START_SECONDS = 0;
+    const CLIP_DURATION_SECONDS = 25;
+    const TARGET_VOLUME = 0.85;
+
+    const holidayAudio = document.getElementById("holidayAudio");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const musicTopBtn = document.getElementById("musicTopBtn");
+
+    let soundEnabled = true;
+    let clipFadeTimer = null;
+    let clipFadeInterval = null;
+
+    function clearAudioTimers() {
+      if (clipFadeTimer) {
+        clearTimeout(clipFadeTimer);
+        clipFadeTimer = null;
+      }
+      if (clipFadeInterval) {
+        clearInterval(clipFadeInterval);
+        clipFadeInterval = null;
+      }
+    }
+
+    function updateMusicTopBtn() {
+      if (!holidayAudio) return;
+      if (!holidayAudio.paused && !holidayAudio.ended) {
+        musicTopBtn.style.display = "inline-block";
+        musicTopBtn.innerHTML = "&#128266; Pause Music";
+      } else if (musicTopBtn.dataset.available === "true") {
+        musicTopBtn.style.display = "inline-block";
+        musicTopBtn.innerHTML = "&#9835; Play Music";
+      }
+    }
+
+    function stopHolidayMusic() {
+      clearAudioTimers();
+      if (holidayAudio) {
+        holidayAudio.pause();
+        try {
+          holidayAudio.currentTime = CLIP_START_SECONDS;
+        } catch {
+          // Ignore if metadata not loaded yet
+        }
+        holidayAudio.volume = TARGET_VOLUME;
+      }
+      updateMusicTopBtn();
+    }
+
+    function scheduleSmoothFadeOut() {
+      clearAudioTimers();
+      const fadeDurationMs = 3000;
+      const waitMs = Math.max(CLIP_DURATION_SECONDS * 1000 - fadeDurationMs, 1000);
+
+      clipFadeTimer = setTimeout(() => {
+        if (!holidayAudio || holidayAudio.paused) return;
+        const steps = 30;
+        const stepMs = fadeDurationMs / steps;
+        const startVol = holidayAudio.volume;
+        let step = 0;
+
+        clipFadeInterval = setInterval(() => {
+          step += 1;
+          const nextVol = Math.max(startVol * (1 - step / steps), 0);
+          holidayAudio.volume = nextVol;
+          if (step >= steps) {
+            stopHolidayMusic();
+          }
+        }, stepMs);
+      }, waitMs);
+    }
+
+    function playFallbackChime() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.22, now);
+        master.connect(ctx.destination);
+
+        [392.0, 493.88, 587.33, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          g.gain.setValueAtTime(0.001, now + i * 0.08);
+          g.gain.linearRampToValueAtTime(0.24, now + i * 0.08 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.08 + 1.4);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 1.45);
+        });
+      } catch {
+        // Ignore audio errors
+      }
+    }
+
+    function playHolidayMusic() {
+      if (!soundEnabled || !holidayAudio) return;
+      clearAudioTimers();
+
+      try {
+        holidayAudio.volume = TARGET_VOLUME;
+        if (holidayAudio.readyState >= 1 && CLIP_START_SECONDS > 0) {
+          holidayAudio.currentTime = CLIP_START_SECONDS;
+        }
+        const playPromise = holidayAudio.play();
+
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              musicTopBtn.dataset.available = "true";
+              updateMusicTopBtn();
+              scheduleSmoothFadeOut();
+            })
+            .catch(() => {
+              playFallbackChime();
+            });
+        }
+      } catch {
+        playFallbackChime();
+      }
+    }
+
+    holidayAudio.addEventListener("ended", () => {
+      clearAudioTimers();
+      updateMusicTopBtn();
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.innerHTML = soundEnabled
+        ? "&#128266; Holiday Music: On"
+        : "&#128263; Holiday Music: Off";
+      if (!soundEnabled) stopHolidayMusic();
+    });
+
+    musicTopBtn.addEventListener("click", () => {
+      if (!holidayAudio.paused && !holidayAudio.ended) {
+        clearAudioTimers();
+        holidayAudio.pause();
+        updateMusicTopBtn();
+      } else {
+        soundEnabled = true;
+        playHolidayMusic();
+      }
+    });
+
+    // ==================== URL PERSONALIZATION & STATE ====================
+    const params = new URLSearchParams(window.location.search);
+    const inviteeName = (
+      params.get("guest") ||
+      params.get("to") ||
+      params.get("name") ||
+      ""
+    ).trim();
+    const parsedSeats = Number.parseInt(params.get("seats") || params.get("guests") || "", 10);
+    const reservedSeats = !Number.isNaN(parsedSeats) && parsedSeats > 0 ? Math.min(parsedSeats, 20) : 0;
+    const hasSeatLimit = reservedSeats > 0;
+    const inviteId = (params.get("id") || "").trim();
+    const requestedHostParam = params.get("host") === "true" || params.get("admin") === "true";
+
+    let hostPassword = sessionStorage.getItem(HOST_STORAGE_KEY) || "";
+    let isHostUnlocked = Boolean(hostPassword);
+    let cachedEntries = [];
+    let cachedStats = null;
+
+    // DOM References
+    const envelopeStage = document.getElementById("envelopeStage");
+    const envelopeScene = document.getElementById("envelopeScene");
+    const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+    const invitationStage = document.getElementById("invitationStage");
+    const replayEnvelopeBtn = document.getElementById("replayEnvelopeBtn");
+    const hostModeBanner = document.getElementById("hostModeBanner");
+
+    const envelopeLabel = document.getElementById("envelopeLabel");
+    const envelopeGuestName = document.getElementById("envelopeGuestName");
+    const envelopeSeats = document.getElementById("envelopeSeats");
+    const personalBanner = document.getElementById("personalBanner");
+    const returningNote = document.getElementById("returningNote");
+
+    const rsvpForm = document.getElementById("rsvpForm");
+    const guestNameInput = document.getElementById("guestNameInput");
+    const guestsCountLabel = document.getElementById("guestsCountLabel");
+    const guestsInput = document.getElementById("guestsInput");
+    const guestsSelect = document.getElementById("guestsSelect");
+    const songRequestInput = document.getElementById("songRequestInput");
+    const messageInput = document.getElementById("messageInput");
+    const guestsCountGroup = document.getElementById("guestsCountGroup");
+    const songRequestGroup = document.getElementById("songRequestGroup");
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+    const entriesContainer = document.getElementById("entriesContainer");
+    const guestbookSubheading = document.getElementById("guestbookSubheading");
+
+    const statsBar = document.getElementById("statsBar");
+    const statAttendingGuests = document.getElementById("statAttendingGuests");
+    const statAttendingParties = document.getElementById("statAttendingParties");
+    const statDeclinedParties = document.getElementById("statDeclinedParties");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function slugify(value) {
+      return String(value || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 80);
+    }
+
+    function configureGuestCountControl() {
+      if (hasSeatLimit) {
+        guestsInput.style.display = "none";
+        guestsInput.required = false;
+
+        guestsSelect.style.display = "block";
+        guestsSelect.innerHTML = Array.from({ length: reservedSeats }, (_, idx) => {
+          const count = idx + 1;
+          const label = count === 1 ? "1 Guest" : `${count} Guests`;
+          return `<option value="${count}">${label}</option>`;
+        }).join("");
+        guestsSelect.value = String(reservedSeats);
+
+        guestsCountLabel.setAttribute("for", "guestsSelect");
+        guestsCountLabel.innerHTML =
+          reservedSeats === 1
+            ? `Number of Guests <span class="reserved-subline">(1 Seat Reserved)</span>`
+            : `Number of Guests <span class="reserved-subline">(Up to ${reservedSeats} Reserved)</span>`;
+      } else {
+        guestsSelect.style.display = "none";
+        guestsSelect.required = false;
+        guestsInput.style.display = "block";
+        guestsCountLabel.setAttribute("for", "guestsInput");
+        guestsCountLabel.textContent = "Number of Guests Attending";
+      }
+    }
+
+    function getSelectedGuestCount() {
+      if (hasSeatLimit) {
+        const val = Number.parseInt(guestsSelect.value, 10) || 1;
+        return Math.min(Math.max(val, 1), reservedSeats);
+      }
+      const val = Number.parseInt(guestsInput.value, 10) || 1;
+      return Math.min(Math.max(val, 1), 20);
+    }
+
+    function setSelectedGuestCount(val) {
+      const num = Number.parseInt(val, 10);
+      if (Number.isNaN(num) || num < 1) return;
+      if (hasSeatLimit) {
+        guestsSelect.value = String(Math.min(num, reservedSeats));
+      } else {
+        guestsInput.value = String(Math.min(num, 20));
+      }
+    }
+
+    function applyPersonalization() {
+      configureGuestCountControl();
+
+      if (inviteeName) {
+        envelopeLabel.textContent = "Specially Delivered For";
+        envelopeGuestName.textContent = inviteeName;
+        guestNameInput.value = inviteeName;
+
+        let seatsText = "";
+        if (hasSeatLimit) {
+          seatsText = reservedSeats === 1 ? "1 Seat Reserved" : `${reservedSeats} Seats Reserved`;
+          envelopeSeats.textContent = seatsText;
+        }
+
+        personalBanner.innerHTML = seatsText
+          ? `Dear <strong>${escapeHtml(inviteeName)}</strong>,<br class="mobile-br" /> <span class="personal-greeting-line">we would be honored to celebrate with you!</span> <span class="personal-seats-line"><em>(${escapeHtml(seatsText)})</em></span>`
+          : `Dear <strong>${escapeHtml(inviteeName)}</strong>,<br class="mobile-br" /> <span class="personal-greeting-line">we would be honored to celebrate with you!</span>`;
+        personalBanner.classList.add("active");
+      } else {
+        envelopeLabel.textContent = "You Are Cordially Invited";
+        envelopeGuestName.textContent = "Lester Simeon's 50th";
+        envelopeSeats.textContent = "Thursday, December 17, 2026";
+      }
+    }
+
+    // ==================== FESTIVE ENVELOPE ANIMATION ====================
+    let isEnvelopeOpening = false;
+
+    function openEnvelope(instant = false) {
+      if (isEnvelopeOpening) return;
+      isEnvelopeOpening = true;
+
+      if (instant) {
+        envelopeStage.classList.add("hidden");
+        invitationStage.classList.add("visible", "fade-in");
+        return;
+      }
+
+      playHolidayMusic();
+      envelopeScene.classList.add("opening");
+
+      setTimeout(() => {
+        envelopeScene.classList.add("flap-behind");
+        envelopeScene.classList.add("card-rise");
+        launchFestiveBurst(window.innerWidth < 640 ? 48 : 75);
+      }, 430);
+
+      setTimeout(() => {
+        envelopeStage.classList.add("hidden");
+        invitationStage.classList.add("visible");
+        requestAnimationFrame(() => {
+          invitationStage.classList.add("fade-in");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }, 1350);
+    }
+
+    function replayEnvelope() {
+      stopHolidayMusic();
+      isEnvelopeOpening = false;
+      invitationStage.classList.remove("fade-in", "visible");
+      envelopeScene.classList.remove("opening", "flap-behind", "card-rise");
+      envelopeStage.classList.remove("hidden");
+    }
+
+    envelopeScene.addEventListener("click", () => openEnvelope(false));
+    openEnvelopeBtn.addEventListener("click", () => openEnvelope(false));
+    envelopeScene.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope(false);
+      }
+    });
+    replayEnvelopeBtn.addEventListener("click", replayEnvelope);
+
+    // ==================== FORM ATTENDANCE TOGGLE ====================
+    function syncAttendanceFields() {
+      const attending = document.querySelector('input[name="attending"]:checked')?.value === "yes";
+      guestsCountGroup.style.display = attending ? "flex" : "none";
+      songRequestGroup.style.display = attending ? "flex" : "none";
+
+      if (hasSeatLimit) {
+        guestsSelect.required = attending;
+        guestsInput.required = false;
+      } else {
+        guestsInput.required = attending;
+        guestsSelect.required = false;
+      }
+    }
+
+    document.querySelectorAll('input[name="attending"]').forEach((radio) => {
+      radio.addEventListener("change", syncAttendanceFields);
+    });
+
+    // ==================== HOST AUTHENTICATION (PASSWORD PROTECTED) ====================
+    const hostLoginModal = document.getElementById("hostLoginModal");
+    const hostLoginForm = document.getElementById("hostLoginForm");
+    const hostPasswordInput = document.getElementById("hostPasswordInput");
+    const hostLoginStatus = document.getElementById("hostLoginStatus");
+    const hostLoginSubmitBtn = document.getElementById("hostLoginSubmitBtn");
+    const hostLoginFooterBtn = document.getElementById("hostLoginFooterBtn");
+
+    function updateHostUI() {
+      hostModeBanner.classList.toggle("active", isHostUnlocked);
+      statsBar.classList.toggle("host-stats", isHostUnlocked);
+      hostLoginFooterBtn.style.display = isHostUnlocked ? "none" : "inline-block";
+      guestbookSubheading.textContent = isHostUnlocked
+        ? "Host View — All attending and declined responses"
+        : "Friends and family celebrating Lester's 50th";
+    }
+
+    function openHostLoginModal() {
+      hostLoginStatus.className = "form-status";
+      hostLoginStatus.textContent = "";
+      hostPasswordInput.value = "";
+      hostLoginModal.classList.add("open");
+      setTimeout(() => hostPasswordInput.focus(), 60);
+    }
+
+    function closeHostLoginModal() {
+      hostLoginModal.classList.remove("open");
+    }
+
+    function lockHostMode() {
+      hostPassword = "";
+      isHostUnlocked = false;
+      sessionStorage.removeItem(HOST_STORAGE_KEY);
+      closeHostModal();
+      closeEditRsvpModal();
+      updateHostUI();
+      loadSavedRsvps(false);
+    }
+
+    hostLoginFooterBtn.addEventListener("click", openHostLoginModal);
+    document.getElementById("closeHostLoginModal").addEventListener("click", closeHostLoginModal);
+    document.getElementById("cancelHostLoginBtn").addEventListener("click", closeHostLoginModal);
+    document.getElementById("lockHostBtn").addEventListener("click", lockHostMode);
+    hostLoginModal.addEventListener("click", (e) => {
+      if (e.target === hostLoginModal) closeHostLoginModal();
+    });
+
+    hostLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const entered = hostPasswordInput.value.trim();
+      if (!entered) return;
+
+      hostLoginSubmitBtn.disabled = true;
+      hostLoginSubmitBtn.textContent = "Verifying...";
+      hostLoginStatus.className = "form-status";
+      hostLoginStatus.textContent = "";
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Host-Key": entered,
+          },
+          body: JSON.stringify({ action: "verify-host" }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.authorized) {
+          throw new Error(data.error || "Incorrect host password.");
+        }
+
+        hostPassword = entered;
+        isHostUnlocked = true;
+        sessionStorage.setItem(HOST_STORAGE_KEY, entered);
+        closeHostLoginModal();
+        updateHostUI();
+        await loadSavedRsvps(false);
+      } catch (err) {
+        hostLoginStatus.className = "form-status error";
+        hostLoginStatus.textContent = err.message || "Incorrect host password.";
+      } finally {
+        hostLoginSubmitBtn.disabled = false;
+        hostLoginSubmitBtn.textContent = "Unlock Host Tools";
+      }
+    });
+
+    // ==================== FETCH, RENDER, EDIT & DELETE RSVPS ====================
+    function formatDate(isoString) {
+      if (!isoString) return "";
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    }
+
+    function prefillExistingInvitee(entries) {
+      const targetSlug = slugify(inviteId || inviteeName);
+      if (!targetSlug) return;
+
+      const match = entries.find((item) => !item.publicNoteOnly && item.id === targetSlug);
+      if (!match) return;
+
+      guestNameInput.value = match.name || inviteeName;
+      document.getElementById(match.attending ? "attendYes" : "attendNo").checked = true;
+      if (match.attending && match.guests) {
+        setSelectedGuestCount(match.guests);
+      }
+      songRequestInput.value = match.songRequest || "";
+      messageInput.value = match.message || "";
+      syncAttendanceFields();
+
+      submitBtn.textContent = "Update RSVP";
+      returningNote.textContent = `Welcome back, ${match.name}! We have your saved RSVP on file—feel free to update any details below.`;
+      returningNote.classList.add("active");
+    }
+
+    function renderEntries(entries, stats) {
+      cachedEntries = entries;
+      cachedStats = stats;
+
+      statAttendingGuests.textContent = stats?.totalAttendingGuests ?? 0;
+      statAttendingParties.textContent = stats?.attendingParties ?? 0;
+      statDeclinedParties.textContent = stats?.declinedParties ?? 0;
+
+      const cardsHtml = entries
+        .map((entry) => {
+          // Public guestbook rules for declined guests:
+          // - Never show declined guest names or declined badges publicly
+          // - If they included a greeting/note, display ONLY the greeting/note
+          if (!isHostUnlocked) {
+            if (!entry.attending) {
+              const noteText = (entry.message || "").trim();
+              if (!noteText) return "";
+              return `
+                <div class="entry-card note-only">
+                  <p class="entry-message">&ldquo;${escapeHtml(noteText)}&rdquo;</p>
+                </div>
+              `;
+            }
+          }
+
+          const badge = entry.attending
+            ? `<span class="badge yes">Attending &bull; ${entry.guests} ${entry.guests === 1 ? "Guest" : "Guests"}</span>`
+            : `<span class="badge no">Declined &bull; Host Only</span>`;
+
+          const hostActionsHtml = isHostUnlocked
+            ? `<button type="button" class="host-entry-btn edit" data-edit-id="${escapeHtml(entry.id)}">Edit</button>
+               <button type="button" class="host-entry-btn delete" data-delete-id="${escapeHtml(entry.id)}" data-delete-name="${escapeHtml(entry.name)}">Delete</button>`
+            : "";
+
+          const songHtml = entry.songRequest
+            ? `<div class="entry-song">&#9835; Song Request: ${escapeHtml(entry.songRequest)}</div>`
+            : "";
+
+          const msgHtml = entry.message
+            ? `<p class="entry-message">&ldquo;${escapeHtml(entry.message)}&rdquo;</p>`
+            : "";
+
+          const dateLabel = formatDate(entry.updatedAt || entry.createdAt);
+
+          return `
+            <div class="entry-card">
+              <div class="entry-top">
+                <span class="entry-name">${escapeHtml(entry.name)}</span>
+                <div class="entry-top-right">
+                  ${badge}
+                  ${hostActionsHtml}
+                </div>
+              </div>
+              ${songHtml}
+              ${msgHtml}
+              ${dateLabel ? `<div class="entry-time">Responded ${escapeHtml(dateLabel)}</div>` : ""}
+            </div>
+          `;
+        })
+        .filter(Boolean)
+        .join("");
+
+      if (!cardsHtml) {
+        entriesContainer.innerHTML =
+          '<div class="empty-state">Be the first to RSVP and leave a birthday note for Lester!</div>';
+        return;
+      }
+
+      entriesContainer.innerHTML = cardsHtml;
+    }
+
+    async function loadSavedRsvps(shouldPrefill = false) {
+      try {
+        const headers = {};
+        if (isHostUnlocked && hostPassword) {
+          headers["X-Host-Key"] = hostPassword;
+        }
+
+        const res = await fetch(API_ENDPOINT, { method: "GET", headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // If stored session password is no longer valid, revert cleanly to public view
+        if (isHostUnlocked && data.hostAuthorized === false) {
+          hostPassword = "";
+          isHostUnlocked = false;
+          sessionStorage.removeItem(HOST_STORAGE_KEY);
+          updateHostUI();
+        }
+
+        const entries = Array.isArray(data.entries) ? data.entries : [];
+        renderEntries(entries, data.stats);
+        if (shouldPrefill) {
+          prefillExistingInvitee(entries);
+        }
+      } catch (err) {
+        console.error("Failed to load RSVPs:", err);
+        entriesContainer.innerHTML =
+          '<div class="empty-state">Unable to load saved RSVPs right now.</div>';
+      }
+    }
+
+    // ==================== HOST EDIT RSVP MODAL ====================
+    const editRsvpModal = document.getElementById("editRsvpModal");
+    const editRsvpForm = document.getElementById("editRsvpForm");
+    const editRsvpId = document.getElementById("editRsvpId");
+    const editNameInput = document.getElementById("editNameInput");
+    const editAttendingSelect = document.getElementById("editAttendingSelect");
+    const editGuestsInput = document.getElementById("editGuestsInput");
+    const editGuestsGroup = document.getElementById("editGuestsGroup");
+    const editSongInput = document.getElementById("editSongInput");
+    const editSongGroup = document.getElementById("editSongGroup");
+    const editMessageInput = document.getElementById("editMessageInput");
+    const editRsvpStatus = document.getElementById("editRsvpStatus");
+    const saveEditRsvpBtn = document.getElementById("saveEditRsvpBtn");
+
+    function syncEditModalFields() {
+      const isAttending = editAttendingSelect.value === "yes";
+      editGuestsGroup.style.display = isAttending ? "flex" : "none";
+      editSongGroup.style.display = isAttending ? "flex" : "none";
+    }
+
+    editAttendingSelect.addEventListener("change", syncEditModalFields);
+
+    function openEditRsvpModal(entry) {
+      if (!isHostUnlocked || !entry) return;
+      editRsvpId.value = entry.id;
+      editNameInput.value = entry.name || "";
+      editAttendingSelect.value = entry.attending ? "yes" : "no";
+      editGuestsInput.value = entry.attending ? Math.max(Number(entry.guests) || 1, 1) : 1;
+      editSongInput.value = entry.songRequest || "";
+      editMessageInput.value = entry.message || "";
+      editRsvpStatus.className = "form-status";
+      editRsvpStatus.textContent = "";
+      syncEditModalFields();
+      editRsvpModal.classList.add("open");
+    }
+
+    function closeEditRsvpModal() {
+      editRsvpModal.classList.remove("open");
+    }
+
+    document.getElementById("closeEditRsvpModal").addEventListener("click", closeEditRsvpModal);
+    document.getElementById("cancelEditRsvpBtn").addEventListener("click", closeEditRsvpModal);
+    editRsvpModal.addEventListener("click", (e) => {
+      if (e.target === editRsvpModal) closeEditRsvpModal();
+    });
+
+    editRsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isHostUnlocked) return;
+
+      const attending = editAttendingSelect.value === "yes";
+      saveEditRsvpBtn.disabled = true;
+      saveEditRsvpBtn.textContent = "Saving...";
+      editRsvpStatus.className = "form-status";
+      editRsvpStatus.textContent = "";
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Host-Key": hostPassword,
+          },
+          body: JSON.stringify({
+            id: editRsvpId.value,
+            name: editNameInput.value.trim(),
+            attending,
+            guests: attending ? Number.parseInt(editGuestsInput.value, 10) || 1 : 0,
+            songRequest: attending ? editSongInput.value.trim() : "",
+            message: editMessageInput.value.trim(),
+          }),
+        });
+
+        const data = await res.json();
+        if (res.status === 401) {
+          lockHostMode();
+          openHostLoginModal();
+          return;
+        }
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Could not update RSVP.");
+        }
+
+        closeEditRsvpModal();
+        await loadSavedRsvps(false);
+      } catch (err) {
+        editRsvpStatus.className = "form-status error";
+        editRsvpStatus.textContent = err.message || "Error saving changes.";
+      } finally {
+        saveEditRsvpBtn.disabled = false;
+        saveEditRsvpBtn.textContent = "Save Changes";
+      }
+    });
+
+    // Host Edit / Delete button delegation
+    entriesContainer.addEventListener("click", async (e) => {
+      if (!isHostUnlocked) return;
+
+      const editBtn = e.target.closest("button[data-edit-id]");
+      if (editBtn) {
+        const entry = cachedEntries.find((item) => item.id === editBtn.dataset.editId);
+        openEditRsvpModal(entry);
+        return;
+      }
+
+      const deleteBtn = e.target.closest("button[data-delete-id]");
+      if (!deleteBtn) return;
+
+      const id = deleteBtn.dataset.deleteId;
+      const name = deleteBtn.dataset.deleteName || id;
+
+      if (!window.confirm(`Permanently delete the RSVP for "${name}"?`)) {
+        return;
+      }
+
+      deleteBtn.disabled = true;
+      deleteBtn.textContent = "Deleting...";
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Host-Key": hostPassword,
+          },
+          body: JSON.stringify({ id }),
+        });
+
+        const data = await res.json();
+        if (res.status === 401) {
+          lockHostMode();
+          openHostLoginModal();
+          return;
+        }
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Could not delete RSVP.");
+        }
+
+        await loadSavedRsvps(false);
+      } catch (err) {
+        window.alert(err.message || "Error deleting RSVP.");
+        deleteBtn.disabled = false;
+        deleteBtn.textContent = "Delete";
+      }
+    });
+
+    // ==================== GUEST SUBMIT RSVP ====================
+    rsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+
+      const name = guestNameInput.value.trim();
+      const attending = document.querySelector('input[name="attending"]:checked')?.value === "yes";
+      const guests = attending ? getSelectedGuestCount() : 0;
+      const songRequest = attending ? songRequestInput.value.trim() : "";
+      const message = messageInput.value.trim();
+
+      if (!name) {
+        formStatus.className = "form-status error";
+        formStatus.textContent = "Please enter your name before submitting.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const prevBtnText = submitBtn.textContent;
+      submitBtn.textContent = "Saving RSVP...";
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            attending,
+            guests,
+            songRequest,
+            message,
+            inviteId: inviteId || slugify(inviteeName || name),
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Could not save RSVP.");
+        }
+
+        formStatus.className = "form-status success";
+        if (attending) {
+          formStatus.textContent = `Thank you, ${name}! Your RSVP is saved—don't forget to add December 17 to your calendar above!`;
+        } else if (message) {
+          formStatus.textContent = `Thank you for letting us know, ${name}. Your warm birthday note has been added to Lester's guestbook!`;
+        } else {
+          formStatus.textContent = `Thank you for letting us know, ${name}. We'll miss you, and Lester will be touched by your kind thoughts!`;
+        }
+
+        submitBtn.textContent = "Update RSVP";
+        if (attending) launchFestiveBurst(window.innerWidth < 640 ? 60 : 95);
+
+        await loadSavedRsvps(false);
+      } catch (err) {
+        formStatus.className = "form-status error";
+        formStatus.textContent = err.message || "Something went wrong while saving. Please try again.";
+        submitBtn.textContent = prevBtnText;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // ==================== HOST LINK GENERATOR (LOCKED BEHIND HOST PASSWORD) ====================
+    const hostModal = document.getElementById("hostModal");
+    const baseUrlInput = document.getElementById("baseUrlInput");
+    const inviteeListInput = document.getElementById("inviteeListInput");
+    const generateLinksBtn = document.getElementById("generateLinksBtn");
+    const copyAllLinksBtn = document.getElementById("copyAllLinksBtn");
+    const generatedLinksContainer = document.getElementById("generatedLinksContainer");
+
+    let latestGeneratedLinks = [];
+
+    function openHostModal() {
+      if (!isHostUnlocked) {
+        openHostLoginModal();
+        return;
+      }
+      if (!baseUrlInput.value) {
+        baseUrlInput.value = `${window.location.origin}${window.location.pathname}`;
+      }
+      hostModal.classList.add("open");
+    }
+
+    function closeHostModal() {
+      hostModal.classList.remove("open");
+    }
+
+    document.getElementById("openLinkGenBtn").addEventListener("click", openHostModal);
+    document.getElementById("closeHostModal").addEventListener("click", closeHostModal);
+    hostModal.addEventListener("click", (e) => {
+      if (e.target === hostModal) closeHostModal();
+    });
+
+    async function copyText(text, buttonEl, doneLabel = "Copied!") {
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = buttonEl.textContent;
+        buttonEl.textContent = doneLabel;
+        setTimeout(() => {
+          buttonEl.textContent = original;
+        }, 1600);
+      } catch {
+        window.prompt("Copy this text:", text);
+      }
+    }
+
+    generateLinksBtn.addEventListener("click", () => {
+      const base = baseUrlInput.value.trim().replace(/\?.*$/, "");
+      const lines = inviteeListInput.value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (!base || !lines.length) {
+        generatedLinksContainer.innerHTML =
+          '<div class="empty-state">Enter your site URL and at least one invitee name above.</div>';
+        copyAllLinksBtn.style.display = "none";
+        return;
+      }
+
+      latestGeneratedLinks = lines.map((line) => {
+        const parts = line.split(",");
+        const name = parts[0].trim();
+        const seats = parts[1] ? Number.parseInt(parts[1].trim(), 10) : NaN;
+        const query = new URLSearchParams();
+        query.set("guest", name);
+        if (!Number.isNaN(seats) && seats > 0) {
+          query.set("seats", String(seats));
+        }
+        query.set("id", slugify(name));
+
+        const url = `${base}?${query.toString()}`;
+        const inviteMessage =
+          `Hi ${name}! You're warmly invited to Lester Simeon's 50th Birthday Celebration on ` +
+          `Thursday, December 17, 2026 (6:30–10:00 PM) at The Lodge at Little Seneca Creek ` +
+          `(14500-A Clopper Rd, Boyds, MD 20841 — Attire: Dressy Casual Christmas). ` +
+          `Open your festive invitation and RSVP here: ${url}`;
+
+        return { name, seats, url, inviteMessage };
+      });
+
+      copyAllLinksBtn.style.display = "inline-block";
+
+      generatedLinksContainer.innerHTML = latestGeneratedLinks
+        .map(
+          (item, index) => `
+            <div class="generated-item">
+              <div class="generated-item-top">
+                <strong>${escapeHtml(item.name)}${!Number.isNaN(item.seats) && item.seats > 0 ? ` (${item.seats} ${item.seats === 1 ? "seat" : "seats"})` : ""}</strong>
+                <div class="action-chips">
+                  <button type="button" class="chip-btn" data-action="copy-url" data-index="${index}">Copy Link</button>
+                  <button type="button" class="chip-btn" data-action="copy-msg" data-index="${index}">Copy Text Invite</button>
+                  <a class="chip-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Preview</a>
+                </div>
+              </div>
+              <div class="generated-url">${escapeHtml(item.url)}</div>
+            </div>
+          `
+        )
+        .join("");
+    });
+
+    generatedLinksContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const item = latestGeneratedLinks[Number(btn.dataset.index)];
+      if (!item) return;
+
+      if (btn.dataset.action === "copy-url") {
+        copyText(item.url, btn, "Link Copied!");
+      } else if (btn.dataset.action === "copy-msg") {
+        copyText(item.inviteMessage, btn, "Message Copied!");
+      }
+    });
+
+    copyAllLinksBtn.addEventListener("click", () => {
+      const bulkText = latestGeneratedLinks
+        .map((item) => `${item.name}: ${item.url}`)
+        .join("\n");
+      copyText(bulkText, copyAllLinksBtn, "All Links Copied!");
+    });
+
+    // ==================== MOBILE-OPTIMIZED SNOW & SPARKLE BURST ====================
+    function initSnowfall() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const flakeCount = width < 640 ? 32 : 65;
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        speedY: Math.random() * 0.65 + 0.22,
+        drift: Math.random() * 0.5 - 0.25,
+        alpha: Math.random() * 0.45 + 0.2,
+      }));
+
+      let lastWidth = width;
+      window.addEventListener("resize", () => {
+        const nextWidth = window.innerWidth;
+        const nextHeight = window.innerHeight;
+        if (nextWidth !== lastWidth || Math.abs(nextHeight - height) > 140) {
+          lastWidth = nextWidth;
+          width = canvas.width = nextWidth;
+          height = canvas.height = nextHeight;
+        }
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 241, ${f.alpha})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.drift;
+          if (f.y > height) {
+            f.y = -4;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    function launchFestiveBurst(count = 80) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#d42638", "#b71c2b", "#f5de93", "#d9b243", "#1d6040", "#fffaf1"];
+      const spreadX = Math.min(160, canvas.width * 0.35);
+      const pieces = Array.from({ length: count }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * spreadX,
+        y: canvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -(Math.random() * 9 + 4),
+        size: Math.random() * 6.5 + 3.5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25,
+        isStar: Math.random() > 0.55,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 110,
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        for (const p of pieces) {
+          if (p.life <= 0) continue;
+          active = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.2;
+          p.rot += p.vRot;
+          p.life -= 1;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.min(p.life / 25, 1);
+          ctx.fillStyle = p.color;
+
+          if (p.isStar) {
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+              const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+              const x = Math.cos(angle) * p.size;
+              const y = Math.sin(angle) * p.size;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          }
+          ctx.restore();
+        }
+        if (active) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      frame();
+    }
+
+    // ==================== INITIALIZE ====================
+    setupCalendarButtons();
+    applyPersonalization();
+    syncAttendanceFields();
+    initSnowfall();
+    updateHostUI();
+    loadSavedRsvps(true);
+
+    if (requestedHostParam) {
+      openEnvelope(true);
+      if (!isHostUnlocked) {
+        openHostLoginModal();
+      }
+    }
+  </script>
+</body>
+</html>
